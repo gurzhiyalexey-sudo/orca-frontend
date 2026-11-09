@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateHome, onNavigateCatalo
       </a>
       <header className="masthead wrap">
         <a
-          href="#"
+          href="/recipes"
           className="brand"
           aria-label="ORCA — главная"
           onClick={(e) => {
@@ -24,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateHome, onNavigateCatalo
             }
           }}
         >
-          <img src="/assets/logo.png" alt="ORCA" width="632" height="118" />
+          <img src={`${import.meta.env.BASE_URL}assets/logo.png`} alt="ORCA" width="632" height="118" />
         </a>
         <span className="mast-label">Книга рецептов</span>
         <a

@@ -8,7 +8,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToCatalog }) => {
   return (
     <footer className="site-foot wrap">
       <span className="foot-brand">
-        <img src="/assets/logo.png" alt="ORCA" />
+        <img src={`${import.meta.env.BASE_URL}assets/logo.png`} alt="ORCA" />
       </span>
       <span>Книга рецептов для овощерезки ORCA</span>
       <a

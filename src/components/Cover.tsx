@@ -23,7 +23,7 @@ export const Cover: React.FC<CoverProps> = ({ totalCount, onScrollToCatalog }) =
       <div className="cover-visual">
         <img
           className="product-photo"
-          src="/assets/product.png"
+          src={`${import.meta.env.BASE_URL}assets/product.png`}
           width="500"
           height="868"
           alt="Чёрная овощерезка ORCA"

@@ -48,6 +48,9 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (window.location.pathname === '/' || window.location.pathname === '') {
+      window.history.replaceState(null, '', '/recipes/' + window.location.hash);
+    }
     loadRecipes();
   }, [loadRecipes]);
 
