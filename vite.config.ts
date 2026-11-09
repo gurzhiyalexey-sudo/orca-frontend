@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 const backendUrl = process.env.BACKEND_URL || 'http://backend';
 
 export default defineConfig({
+  base: '/recipes/',
   plugins: [react()],
   server: {
     host: '0.0.0.0',
