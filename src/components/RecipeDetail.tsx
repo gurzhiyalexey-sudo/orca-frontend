@@ -2,6 +2,7 @@ import React from 'react';
 import { RecipeDetailData } from '../types';
 import { Icon } from './Icons';
 import { padZero, scaleQty, scaledStep } from '../utils';
+import { assetUrl } from '../config';
 
 interface RecipeDetailProps {
   recipe: RecipeDetailData;
@@ -84,7 +85,7 @@ export const RecipeDetail: React.FC<RecipeDetailProps> = ({
             </div>
           </div>
           <div className="recipe-photo">
-            <img src={recipe.image_url} alt={recipe.title} />
+            <img src={assetUrl(recipe.image_url)} alt={recipe.title} />
           </div>
         </div>
 

@@ -6,6 +6,7 @@ import { Cover } from './components/Cover';
 import { Catalog } from './components/Catalog';
 import { RecipeDetail } from './components/RecipeDetail';
 import { Icon } from './components/Icons';
+import { apiUrl } from './config';
 
 export const App: React.FC = () => {
   const [recipes, setRecipes] = useState<RecipeCardData[]>([]);
@@ -30,7 +31,7 @@ export const App: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/recipes', {
+      const res = await fetch(apiUrl('/api/recipes'), {
         headers: { credentials: 'omit', Accept: 'application/json' },
       });
       if (!res.ok) {
@@ -59,7 +60,7 @@ export const App: React.FC = () => {
     setRecipeLoading(true);
     setRecipeNotFound(false);
     try {
-      const res = await fetch(`/api/recipes/${slug}`, {
+      const res = await fetch(apiUrl(`/api/recipes/${slug}`), {
         headers: { credentials: 'omit', Accept: 'application/json' },
       });
       if (res.status === 404) {

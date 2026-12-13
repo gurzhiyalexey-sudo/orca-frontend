@@ -2,6 +2,7 @@ import React from 'react';
 import { RecipeCardData } from '../types';
 import { Icon } from './Icons';
 import { padZero } from '../utils';
+import { assetUrl } from '../config';
 
 interface RecipeCardProps {
   recipe: RecipeCardData;
@@ -34,7 +35,7 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({ recipe, index, onSelect 
     >
       <div className="card-photo">
         <img
-          src={recipe.image_url}
+          src={assetUrl(recipe.image_url)}
           width={619}
           height={619}
           alt=""
