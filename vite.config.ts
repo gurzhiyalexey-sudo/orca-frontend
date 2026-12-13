@@ -4,22 +4,33 @@ import react from '@vitejs/plugin-react';
 const backendUrl = process.env.BACKEND_URL || 'http://backend';
 
 export default defineConfig({
-  base: '/recipes/',
+  // Сайт живёт на /recipe/ — на этот адрес ведут напечатанные QR-коды
+  base: '/recipe/',
   plugins: [
     react(),
     {
-      name: 'redirect-root-to-recipes',
+      name: 'redirect-to-recipe',
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
-          if (req.url === '/' || req.url === '') {
-            res.writeHead(302, { Location: '/recipes/' });
+          const url = req.url ?? '/';
+          // /recipe (как на QR-коде) — отдаём сайт без смены адреса
+          const qr = url.match(/^\/recipe(\?.*)?$/);
+          if (qr) {
+            req.url = `/recipe/${qr[1] ?? ''}`;
+            next();
+            return;
+          }
+          // / → /recipe
+          const root = url.match(/^\/(\?.*)?$/);
+          if (root) {
+            res.writeHead(302, { Location: `/recipe${root[1] ?? ''}` });
             res.end();
             return;
           }
-          // Printed QR codes point to /recipe
-          const qr = req.url?.match(/^\/recipe(?:\/([^?]*))?(\?.*)?$/);
-          if (qr) {
-            res.writeHead(302, { Location: `/recipes/${qr[1] ?? ''}${qr[2] ?? ''}` });
+          // Старый адрес /recipes/... → /recipe/...
+          const old = url.match(/^\/recipes(?:\/([^?]*))?(\?.*)?$/);
+          if (old) {
+            res.writeHead(302, { Location: old[1] ? `/recipe/${old[1]}${old[2] ?? ''}` : `/recipe${old[2] ?? ''}` });
             res.end();
             return;
           }

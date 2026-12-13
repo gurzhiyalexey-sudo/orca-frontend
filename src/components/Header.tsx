@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateHome, onNavigateCatalo
       </a>
       <header className="masthead wrap">
         <a
-          href="/recipes"
+          href={import.meta.env.BASE_URL}
           className="brand"
           aria-label="ORCA — главная"
           onClick={(e) => {
