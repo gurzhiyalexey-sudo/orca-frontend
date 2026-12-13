@@ -21,16 +21,16 @@ const appHtml = fs.readFileSync(appHtmlPath, 'utf-8');
 // 3. Write it into dist/recipes/index.html
 fs.writeFileSync(path.join(recipesDir, 'index.html'), appHtml, 'utf-8');
 
-// 4. Copy assets directory into recipes/assets
+// 4. Move assets directory into recipes/assets (app is built with base /recipes/)
 const assetsDir = path.join(distDir, 'assets');
 if (fs.existsSync(assetsDir)) {
-  fs.cpSync(assetsDir, path.join(recipesDir, 'assets'), { recursive: true });
+  fs.renameSync(assetsDir, path.join(recipesDir, 'assets'));
 }
 
-// 5. Copy fonts directory into recipes/fonts if exists
+// 5. Move fonts directory into recipes/fonts if exists
 const fontsDir = path.join(distDir, 'fonts');
 if (fs.existsSync(fontsDir)) {
-  fs.cpSync(fontsDir, path.join(recipesDir, 'fonts'), { recursive: true });
+  fs.renameSync(fontsDir, path.join(recipesDir, 'fonts'));
 }
 
 // 6. Write root index.html to automatically redirect / to /recipes/
@@ -89,4 +89,4 @@ console.log('Successfully prepared dist/ for Plesk:');
 console.log(' - Root redirect: dist/index.html -> /recipes/');
 console.log(' - Plesk Apache rewrites: dist/.htaccess and dist/recipes/.htaccess');
 console.log(' - App mounted at: dist/recipes/index.html');
-console.log(' - Assets synced to: dist/recipes/assets/');
+console.log(' - Assets moved to: dist/recipes/assets/');
