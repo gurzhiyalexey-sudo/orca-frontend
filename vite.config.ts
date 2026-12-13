@@ -16,6 +16,13 @@ export default defineConfig({
             res.end();
             return;
           }
+          // Printed QR codes point to /recipe
+          const qr = req.url?.match(/^\/recipe(?:\/([^?]*))?(\?.*)?$/);
+          if (qr) {
+            res.writeHead(302, { Location: `/recipes/${qr[1] ?? ''}${qr[2] ?? ''}` });
+            res.end();
+            return;
+          }
           next();
         });
       },

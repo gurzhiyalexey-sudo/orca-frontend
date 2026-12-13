@@ -60,6 +60,9 @@ const rootHtaccess = `<IfModule mod_rewrite.c>
   # 1. Redirect root to /recipes/
   RewriteRule ^$ /recipes/ [R=301,L]
 
+  # 1a. Printed QR codes point to /recipe — send them to /recipes/
+  RewriteRule ^recipe(?:/(.*))?$ /recipes/$1 [R=301,L,QSA]
+
   # 2. Existing files and directories served directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
